@@ -7,6 +7,27 @@ test('maaltijd onder het maximum wordt volledig vergoed', () => {
   assert.equal(uitTeKeren, 18.5);
 });
 
+test('precies 250 euro vereist goedkeuring door de teamleider', () => {
+  const resultaat = berekenVergoeding({ categorie: 'ov', bedrag: 250 });
+  assert.equal(resultaat.opbouw.goedkeuring, 'teamleider');
+});
+
+test('meer dan 250 euro vereist goedkeuring door een manager', () => {
+  const resultaat = berekenVergoeding({ categorie: 'ov', bedrag: 250.01 });
+  assert.equal(resultaat.opbouw.goedkeuring, 'manager');
+});
+
+test('hotelbedrag wordt vóór het bepalen van de goedkeuring afgetopt', () => {
+  const resultaat = berekenVergoeding({ categorie: 'hotel', bedrag: 300 });
+  assert.equal(resultaat.uitTeKeren, 250);
+  assert.equal(resultaat.opbouw.goedkeuring, 'teamleider');
+});
+
+test('kilometerdeclaratie bevat ook het goedkeuringsniveau', () => {
+  const resultaat = berekenVergoeding({ categorie: 'kilometers', kilometers: 2 });
+  assert.equal(resultaat.opbouw.goedkeuring, 'teamleider');
+});
+
 test('nul kilometer geeft geen vergoeding', () => {
   assert.equal(vergoedeKilometers(0), 0);
 });
