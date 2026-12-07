@@ -1,0 +1,79 @@
+name: Agent-taak
+description: Maak een complete, toetsbare taak voor een coding agent.
+title: "[Agent-taak]: "
+labels:
+  - agent-taak
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vul alle onderdelen concreet in. Na aanmaken kun je het issue toewijzen aan Copilot coding agent.
+        Dit formulier beschrijft de taak, maar dwingt geen rechten, reviews of andere guardrails af.
+
+  - type: textarea
+    id: doel
+    attributes:
+      label: Doel
+      description: Welk probleem lossen we op, of welk resultaat willen we bereiken?
+      placeholder: Beschrijf het gewenste resultaat en voor wie dit waarde oplevert.
+    validations:
+      required: true
+
+  - type: textarea
+    id: input
+    attributes:
+      label: Input en context
+      description: Welke bestanden, voorbeelden, regels of bestaande systemen zijn relevant?
+      placeholder: Voeg paden, links, voorbeelden en relevante businessregels toe.
+    validations:
+      required: true
+
+  - type: textarea
+    id: succescriteria
+    attributes:
+      label: Succescriteria
+      description: Hoe controleren we objectief dat de taak goed is uitgevoerd?
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Gewenste output
+      description: Wat moet de agent opleveren?
+      placeholder: Bijvoorbeeld code, tests, documentatie en een pull request met samenvatting.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: autonomieniveau
+    attributes:
+      label: Autonomieniveau
+      description: Kies wat de agent mag doen. Merge en productie-uitrol vereisen aparte menselijke controle.
+      options:
+        - "Niveau 1 — analyseren en een voorstel doen; geen bestanden wijzigen"
+        - "Niveau 2 — wijzigingen en tests uitvoeren op een branch; een pull request maken"
+        - "Niveau 3 — meerdere stappen zelfstandig uitvoeren en een pull request klaarzetten"
+    validations:
+      required: true
+
+  - type: textarea
+    id: buiten-scope
+    attributes:
+      label: Buiten scope
+      description: Wat mag de agent nadrukkelijk niet aanpassen of doen?
+      placeholder: Noem bijvoorbeeld uitgesloten bestanden, systemen, acties of refactors.
+    validations:
+      required: true
+
+  - type: textarea
+    id: menselijke-controle
+    attributes:
+      label: Menselijke controle
+      description: Wat moet een reviewer controleren of goedkeuren voordat de wijziging wordt geaccepteerd?
+      placeholder: Benoem de reviewpunten en eventuele verplichte goedkeuringen.
+    validations:
+      required: true
